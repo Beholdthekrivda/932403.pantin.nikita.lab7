@@ -1,0 +1,13 @@
+{
+  "name": "lab7-contacts",
+  "version": "1.0.0",
+  "description": "Лабораторная работа №7. SQLite и CRUD-операции (вариант 8, контакты)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

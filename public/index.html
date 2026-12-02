@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top__inner">
+      <h1 class="top__title">Контакты</h1>
+      <p class="top__count" id="totalInfo" aria-live="polite"></p>
+      <button class="btn btn--primary" id="addBtn" type="button">Новый контакт</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="tools">
+      <label class="search" for="searchInput">
+        <span class="visually-hidden">Поиск по имени, телефону или email</span>
+        <input id="searchInput" type="search" placeholder="Поиск по имени, телефону или email" autocomplete="off">
+      </label>
+      <label class="limit" for="limitSelect">
+        Показывать по
+        <select id="limitSelect">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="error" id="errorBox" role="alert" hidden></div>
+
+    <ul class="list" id="contactList" aria-live="polite"></ul>
+    <p class="empty" id="emptyMsg" hidden></p>
+
+    <nav class="pager" id="pager" aria-label="Страницы">
+      <button class="btn" id="prevBtn" type="button">Назад</button>
+      <span class="pager__info" id="pageInfo"></span>
+      <button class="btn" id="nextBtn" type="button">Вперёд</button>
+    </nav>
+  </main>
+
+  <dialog id="formDialog" class="dialog">
+    <form id="contactForm" class="form" novalidate>
+      <h2 class="form__title" id="formTitle">Новый контакт</h2>
+
+      <label class="field">
+        <span>Имя</span>
+        <input id="nameInput" name="name" type="text" required maxlength="100">
+      </label>
+      <label class="field">
+        <span>Телефон</span>
+        <input id="phoneInput" name="phone" type="tel" maxlength="30">
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input id="emailInput" name="email" type="email" maxlength="100">
+      </label>
+
+      <p class="form__error" id="formError" role="alert" hidden></p>
+
+      <div class="form__actions">
+        <button class="btn" type="button" id="cancelBtn">Отмена</button>
+        <button class="btn btn--primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
